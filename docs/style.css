@@ -66,7 +66,7 @@ h3{font-size:17px;font-weight:600;letter-spacing:-.025em;line-height:1.45}
 .vision-icon b{position:absolute;top:9px;left:9px;width:11px;height:11px;border:1px solid var(--accent);border-radius:50%}
 @media(max-width:680px){.research-grid{grid-template-columns:1fr}.domain-card{padding:22px;min-height:0}.domain-card h3{font-size:20px}}
 
-.partnership-content .contact-address{margin:12px 0 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.contact-address a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.contact-button{gap:9px}.contact-icon{font-size:17px;line-height:1}
 
 /* CMI technical case study */
 .case-main{max-width:980px}.case-back{display:inline-block;color:var(--muted);font-size:14px;margin-bottom:30px}.case-back:hover,.inline-link:hover{color:var(--accent)}
