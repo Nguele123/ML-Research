@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="CMI Sensor Behavior Recognition — a post-competition study of multimodal CNN ensembles and protocol-aware sequential assignment by Angelis Steve Nguele.">
+  <title>CMI Sensor Behavior Recognition — MLPathfinder</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <a class="identity" href="index.html"><span class="identity-mark">M<span>.</span></span><span>MLPathfinder</span></a>
+    <nav aria-label="Main navigation"><a class="nav-link" href="index.html#about">[about]</a><a class="nav-link" href="index.html#research">[research]</a><a class="nav-link active" href="index.html#projects">[projects]</a><a class="nav-link" href="index.html#partnerships">[partnerships]</a></nav>
+  </header>
+  <main id="main" class="case-main">
+    <section class="section case-hero">
+      <a class="case-back" href="index.html#projects">[Back to selected work]</a>
+      <p class="eyebrow">KAGGLE · POST-COMPETITION RESEARCH</p>
+      <h1>CMI Sensor Behavior<br>Recognition<span class="accent">.</span></h1>
+      <p class="lead">Multimodal gesture recognition with CNN ensembles and collection-protocol-aware sequential assignment.</p>
+      <p class="case-author">Angelis Steve Nguele · Independent research · Approximately one month</p>
+      <div class="hero-actions"><a class="button primary" href="https://github.com/Nguele123/cmi-sensor-behavior-recognition" target="_blank" rel="noopener noreferrer">View GitHub repository</a><a class="button" href="https://www.kaggle.com/competitions/cmi-detect-behavior-with-sensor-data" target="_blank" rel="noopener noreferrer">Competition</a></div>
+      <div class="score-panel">
+        <div><span class="score-label">Final private leaderboard score</span><strong class="case-score">0.864288</strong><p>Post-competition evaluation</p></div>
+        <div class="score-context"><h3>Gold-medal score range</h3><p>The score falls between the official 11th-place (0.864332) and 12th-place (0.862901) entries shown at evaluation. This is a score comparison, not an official rank or medal.</p></div>
+      </div>
+    </section>
+    <section class="section case-section">
+      <div class="section-heading"><h2>The problem<span class="accent">.</span></h2></div>
+      <p>Recognize body-focused repetitive behaviors and non-target gestures from wrist-worn sensor measurements. The evaluation combines binary target/non-target F1 with macro F1 over eight target classes and a collapsed non-target class.</p>
+      <div class="case-stat-grid">
+        <div><strong>8,151</strong><span>Training sequences</span></div><div><strong>81</strong><span>Participants</span></div><div><strong>18</strong><span>Gesture labels</span></div>
+      </div>
+      <div class="research-grid case-modalities">
+        <article class="feature"><h3>IMU</h3><p>Acceleration and orientation measurements.</p></article>
+        <article class="feature"><h3>THM</h3><p>Five thermal sensor channels.</p></article>
+        <article class="feature"><h3>ToF</h3><p>Five 8 × 8 distance-pixel grids recorded over time.</p></article>
+      </div>
+    </section>
+    <section class="section case-section">
+      <div class="section-heading"><h2>Solution architecture<span class="accent">.</span></h2></div>
+      <div class="case-method">
+        <article><h3>Multimodal CNN ensemble</h3><p>Three adapted 1D CNN variants with two output heads — spatial, phases and heading — are combined with equal weights. The pipeline uses temporal convolutions, spatial ToF encoders, residual and squeeze-and-excitation blocks, and fold-specific preprocessing. The phases model uses phase-weighted temporal averaging.</p></article>
+        <article><h3>102-situation composite target</h3><p>A separate CNN predicts combinations of initial behavior, body orientation and gesture: 51 observed orientation–gesture combinations, each with two initial behaviors.</p></article>
+        <article><h3>Arithmetic probability blend</h3><p>Combine the original gesture ensemble with the gesture marginal probabilities of the composite CNN. Preserve the composite conditional situation distribution.</p><div class="formula"><code>p<sub>blend</sub>(g) = 0.75 × p<sub>ensemble</sub>(g) + 0.25 × p<sub>composite</sub>(g)</code><code>p(s) = p<sub>blend</sub>(gesture(s)) × r(s | gesture(s))</code></div></article>
+        <article><h3>Protocol-aware sequential assignment</h3><p>Apply the Hungarian algorithm to assign each participant's observed sequence prefix to distinct situations, minimizing summed negative log-probabilities. Return only the currently arriving gesture; no future sequences are used.</p></article>
+      </div>
+    </section>
+    <section class="section case-section">
+      <div class="section-heading"><h2>Results &amp; validation<span class="accent">.</span></h2></div>
+      <div class="case-table-wrap"><table class="case-table"><caption>Evaluated submissions</caption><thead><tr><th scope="col">System</th><th scope="col">Public LB</th><th scope="col">Private LB</th></tr></thead><tbody><tr><th scope="row">Original hybrid (V2)</th><td>0.883769</td><td>0.862221</td></tr><tr><th scope="row">Final arithmetic blend (V3)</th><td>0.881144</td><td class="accent"><strong>0.864288</strong></td></tr></tbody></table></div>
+      <div class="case-table-wrap"><table class="case-table"><caption>Final blend OOF — mean across five fixed arrival orders</caption><thead><tr><th scope="col">Sensor condition</th><th scope="col">Score</th></tr></thead><tbody><tr><th scope="row">IMU only</th><td>0.853020</td></tr><tr><th scope="row">All sensors</th><td>0.906139</td></tr><tr><th scope="row">Fixed mixed availability</th><td class="accent"><strong>0.880060</strong></td></tr></tbody></table></div>
+      <div class="case-note"><h3>Validation design</h3><p>Five participant-disjoint folds; separate IMU-only, all-sensor and fixed mixed-availability conditions; fixed arrival-order seeds 11, 22, 33, 44 and 55; sequential prefix evaluation and checkpoint reproduction checks.</p><p class="muted">Arrival orders reuse the same OOF sequences, and blend weights were selected on OOF comparisons. These are not independent datasets or a separate nested evaluation of weight selection.</p></div>
+    </section>
+    <section class="section case-section">
+      <div class="section-heading"><h2>Experiments &amp; findings<span class="accent">.</span></h2></div>
+      <div class="case-method">
+        <article><h3>Complementarity matters</h3><p>Although the composite model individually scored below the initial ensemble, its conditional situation probabilities improved sequential assignment. The selected 75/25 arithmetic blend produced a mixed-availability OOF mean of 0.880060, compared with 0.877123 for the original hybrid.</p></article>
+        <article><h3>BiGRU pilots not retained</h3><p>The tested mean-pooling and attention-pooling BiGRU variants and their 50/50 blends did not improve the existing three-CNN reference on the evaluated IMU-only fold. The final system therefore uses no GRU or Transformer.</p></article>
+        <article><h3>Reconstruct the data-generation protocol</h3><p>Analyze repeated exercises, sensor availability, invalid quaternions and orientation–gesture structure. Match the validation scheme to the actual online prediction setting.</p></article>
+      </div>
+    </section>
+    <section class="section case-section">
+      <div class="section-heading"><h2>Source &amp; reproducibility<span class="accent">.</span></h2></div>
+      <p>The GitHub repository documents the final method, score evidence and experiments. The final training and submission source files have not yet been imported; it is not a complete reproduction package.</p>
+      <p>Initial CNN code: <a class="inline-link" href="https://www.kaggle.com/myso1987" target="_blank" rel="noopener noreferrer">MYSO (myso1987)</a>, adapted for this project. The second-place solution write-up informed the participant collection-structure analysis and the subsequent composite-target experiments.</p>
+      <a class="button primary case-source-button" href="https://github.com/Nguele123/cmi-sensor-behavior-recognition" target="_blank" rel="noopener noreferrer">Read the full solution on GitHub</a>
+    </section>
+    <footer class="footer"><div><a class="footer-name" href="index.html">MLPathfinder<span class="accent">.</span></a><p>Serious about research. Free in spirit.</p></div><div class="footer-links"><a href="https://github.com/Nguele123" target="_blank" rel="noopener noreferrer">[GitHub]</a><a href="mailto:angelisnguele@gmail.com">[Contact]</a><a href="index.html#projects">[Projects]</a></div></footer>
+  </main>
+</body>
+</html>

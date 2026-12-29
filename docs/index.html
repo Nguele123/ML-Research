@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Angelis Steve Nguele (MLPathfinder). Competitive machine learning research in tabular and financial data and computer vision.">
+  <title>Angelis Steve Nguele — MLPathfinder</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="sphere.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <a class="identity" href="#about" aria-label="MLPathfinder home"><span class="identity-mark">M<span>.</span></span><span>MLPathfinder</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about" class="nav-link active">[about]</a>
+      <a href="#research" class="nav-link">[research]</a>
+      <a href="#projects" class="nav-link">[projects]</a>
+      <a href="#partnerships" class="nav-link">[partnerships]</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero section" id="about">
+      <div class="hero-copy">
+        <div class="profile">
+          <div class="avatar" id="avatar"><span aria-hidden="true">ML</span><img src="avatar.webp" alt="Luffy smiling under his straw hat" onerror="this.remove()"></div>
+          <div><p class="profile-name">Angelis Steve Nguele</p><p class="muted small">@MLPathfinder · Québec, Canada</p></div>
+        </div>
+        <h1>Machine learning.<br>Research.<br><span class="accent">Competition.</span></h1>
+        <p class="lead">I love solving machine learning problems through statistical learning, rigorous experimentation and reproducible research, focusing on two domains.</p>
+        <div class="domain-shortcuts"><a href="#tabular-financial">Tabular &amp; Financial Data</a><a href="#computer-vision">Computer Vision</a></div>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore my work</a>
+          <a class="button" href="#partnerships">Research partnerships</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <canvas id="sphere" role="img" aria-label="Rotating point-cloud globe showing the continents of the Earth."></canvas>
+        <div class="visual-caption">
+          <span>WORLD MAP</span>
+          <button id="motion-toggle" class="motion" aria-pressed="false">Pause motion</button>
+        </div>
+      </div>
+    </section>
+    <section class="section research" id="research">
+      <div class="section-heading">
+        <h2>Research domains<span class="accent">.</span></h2>
+        <p>Two complementary domains of machine learning and competitive research.</p>
+      </div>
+      <div class="research-grid">
+        <article class="feature domain-card" id="tabular-financial">
+          <div class="feature-symbol" aria-hidden="true"><span class="matrix-icon"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>Tabular &amp; Financial Data</h3>
+          <p>Statistical learning, classical machine learning, deep learning, time series forecasting and quantitative research on structured data. Finding robust signals in complex, noisy datasets.</p>
+          <div class="tags"><span>Tabular ML</span><span>Deep learning</span><span>Financial modeling</span><span>Time series</span><span>Survival analysis</span></div>
+        </article>
+        <article class="feature domain-card" id="computer-vision">
+          <div class="feature-symbol" aria-hidden="true"><span class="vision-icon"><i></i><i></i><i></i><i></i><b></b></span></div>
+          <h3>Computer Vision</h3>
+          <p>Machine learning for visual data: image classification, object detection, segmentation and visual representation learning.</p>
+          <div class="tags"><span>Deep learning</span><span>Image classification</span><span>Detection</span><span>Segmentation</span></div>
+        </article>
+      </div>
+    </section>
+    <section class="section projects" id="projects">
+      <div class="section-heading">
+        <h2>Selected work<span class="accent">.</span></h2>
+        <p>Competition problems and applied ML investigations. Results will be shared as work is completed.</p>
+      </div>
+      <div class="project-list">
+        <article class="project"><div class="project-main"><p class="project-platform">KAGGLE · CURRENT RESEARCH</p><h3>Breast Cancer Progression Prediction</h3><p>Novartis research challenge — survival analysis with censored outcomes, longitudinal patient data and domain generalization.</p></div><div class="project-side"><span class="status"><span class="status-dot"></span>In progress</span><a href="https://www.kaggle.com/competitions" target="_blank" rel="noopener noreferrer">Kaggle competitions</a></div></article>
+        <article class="project"><div class="project-main"><p class="project-platform">KAGGLE · PREPARATION</p><h3>March Machine Learning Mania</h3><p>Probabilistic prediction for NCAA basketball, with temporal validation, team strength estimation and model calibration.</p></div><div class="project-side"><span class="status quiet">Preparing</span></div></article>
+        <article class="project cmi-project"><div class="project-main"><p class="project-platform">KAGGLE · FINANCIAL ML</p><h3><a href="optiver.html">Optiver — Realized Volatility Prediction</a></h3><p>Market microstructure modeling with a GRU and LightGBM ensemble. Fixed blend achieved <strong class="accent">0.191787 OOF RMSPE</strong> and <strong class="accent">0.195591 holdout RMSPE</strong> in local validation.</p></div><div class="project-side"><a class="case-link" href="optiver.html">Read the solution</a><a href="https://github.com/Nguele123/ML-Research/tree/main/research/optiver" target="_blank" rel="noopener noreferrer">GitHub research notes</a></div></article>
+        <article class="project cmi-project"><div class="project-main"><p class="project-platform">KAGGLE · SENSOR DATA</p><h3><a href="cmi.html">CMI — Detect Behavior with Sensor Data</a></h3><p>Multimodal CNN ensembles, a 102-situation composite target and protocol-aware sequential assignment. Final post-competition private leaderboard score: <strong class="accent">0.864288</strong> (gold-medal score range, not an official medal).</p></div><div class="project-side"><a class="case-link" href="cmi.html">Read the solution</a><a href="https://github.com/Nguele123/cmi-sensor-behavior-recognition" target="_blank" rel="noopener noreferrer">GitHub repository</a></div></article>
+      </div>
+    </section>
+    <section class="section partnership" id="partnerships">
+      <div class="partnership-content">
+        <p class="eyebrow">COLLABORATION</p>
+        <h2>Sponsorship &amp;<br>Research Partnerships<span class="accent">.</span></h2>
+        <p>I am interested in partnerships that support rigorous, competition-driven machine learning research — from computational resources to sponsored participation in international challenges.</p>
+        <a href="mailto:angelisnguele@gmail.com" class="button primary">Contact me by email</a>
+        <p class="contact-address"><a href="mailto:angelisnguele@gmail.com">angelisnguele@gmail.com</a></p>
+      </div>
+      <div class="partnership-list">
+        <div><h3>Competition sponsorship</h3><p>Support for participation in challenging ML competitions, with clearly defined research and performance objectives.</p></div>
+        <div><h3>Compute &amp; infrastructure</h3><p>Access to advanced computing resources for demanding model training and experimental workloads.</p></div>
+        <div><h3>Applied ML research</h3><p>Collaborations focused on difficult predictive problems, robust validation and reproducible solutions.</p></div>
+      </div>
+    </section>
+    <footer class="footer">
+      <div><a href="#about" class="footer-name">MLPathfinder<span class="accent">.</span></a><p>Serious about research. Free in spirit.</p></div>
+      <div class="footer-links"><a href="https://github.com/Nguele123" target="_blank" rel="noopener noreferrer">[GitHub]</a><a href="https://www.kaggle.com/mlpathfinder" target="_blank" rel="noopener noreferrer">[Kaggle]</a><a href="#about">[Back to top]</a></div>
+    </footer>
+  </main>
+</body>
+</html>
